@@ -180,7 +180,7 @@ jobs:
           export CXX=/usr/bin/g++-13
           export CUDAHOSTCXX=/usr/bin/g++-13
           export CUDACXX=/usr/local/cuda-13.2/bin/nvcc
-          export STRATA_CMAKE_EXTRA="-DCUDAToolkit_ROOT=/usr/local/cuda-13.2"
+          export STRATA_CMAKE_EXTRA="-DCUDAToolkit_ROOT=/usr/local/cuda-13.2 -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON -DCMAKE_INSTALL_RPATH=\$ORIGIN"
           cmake --version | head -n1
           ninja --version
           gcc-13 -dumpfullversion
